@@ -221,3 +221,46 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Datasets and local data
+data/
+datasets/
+
+# Model weights and checkpoints
+checkpoints/
+weights/
+model_weights/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# Experiment outputs
+outputs/
+runs/
+logs/
+artifacts/
+wandb/
+*.log
+
+# Internal documents
+internal/
+private_docs/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local editor settings
+.idea/
+*.code-workspace
