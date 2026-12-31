@@ -1,0 +1,15 @@
+# Flake8：Python 代码风格检查配置
+
+[flake8]
+
+# 与项目统一的代码格式化目标行长度保持一致
+max-line-length = 88
+
+# E203：切片表达式的空白字符检查
+# W503：二元运算符前的换行检查
+# E501：行长度超限检查
+# 保留现有忽略规则，减少与 Black 格式化结果的冲突
+extend-ignore = E203,W503,E501
+
+# 排除版本控制、缓存、虚拟环境及构建产物
+exclude = .git,__pycache__,.venv,build,dist

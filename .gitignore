@@ -221,3 +221,46 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 本地环境配置与敏感凭据
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets/
+
+# 数据集与本地数据文件
+data/
+datasets/
+
+# 模型权重与训练检查点
+checkpoints/
+weights/
+model_weights/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+
+# 实验输出、运行日志与产物
+outputs/
+runs/
+logs/
+artifacts/
+wandb/
+*.log
+
+# 内部技术文档与非公开资料
+internal/
+private_docs/
+
+# 操作系统生成的临时文件
+.DS_Store
+Thumbs.db
+
+# 本地编辑器及个人工作区配置
+.idea/
+*.code-workspace
