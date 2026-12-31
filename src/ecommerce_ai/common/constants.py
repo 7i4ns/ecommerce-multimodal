@@ -1,1 +1,1 @@
-"""Shared project constants."""
+"""项目公共常量定义模块。"""

@@ -1,1 +1,1 @@
-"""Project-specific exception definitions."""
+"""项目自定义异常定义模块。"""

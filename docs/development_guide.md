@@ -18,15 +18,14 @@
 
 ## 2. 初次配置
 
-### 2.1 获取当前初始化分支
+### 2.1 获取项目代码
 
 ```bash
 git clone https://github.com/7i4ns/ecommerce-multimodal.git
 cd ecommerce-multimodal
-git switch feature/project-setup
 ```
 
-当初始化 PR 合并至 `main` 后，新成员可改用 `main`。在 PR 尚未合并前，不要误以为 `main` 已包含完整开发环境。
+根据当前开发任务切换至团队指定的分支。项目初始化尚未合并时，应使用对应 PR 的开发分支；初始化完成后，以团队认可的主分支作为后续开发基础。
 
 ### 2.2 安装与激活
 
@@ -39,7 +38,7 @@ python -m pip install -r requirements-dev.txt
 python -m pip check
 ```
 
-如果环境已存在，直接激活即可。需要升级依赖时，应先与团队核对对应的 `requirements` 文件，避免仅修改某个人的本地环境而造成协作差异。
+如果环境已存在，可跳过环境创建步骤，直接激活环境。随后按照当前依赖文件安装或同步依赖，并执行 `python -m pip check`。如需调整公共依赖版本，应先与团队确认，避免不同开发人员的本地环境出现不一致。
 
 ### 2.3 配置 IDE
 
@@ -63,6 +62,7 @@ python -m pip check
 | `FASHION_AI_DATA_DIR` | `data/raw/fashion_ai/` | FashionAI 数据 |
 | `INTERIM_DATA_DIR` | `data/interim/` | 临时清洗产物 |
 | `PROCESSED_DATA_DIR` | `data/processed/` | 处理后的数据 |
+| `CONFIG_DIR` | `configs/` | 模型与实验配置 |
 | `OUTPUT_DIR` | `outputs/` | 实验输出 |
 | `CHECKPOINT_DIR` | `checkpoints/` | 模型检查点 |
 
@@ -142,12 +142,26 @@ GitHub Actions 工作流位于 `.github/workflows/ci.yml`，当前包含 Black�
 5. 推送分支并发起 PR，说明目的、修改范围、验证情况及待确认事项。
 6. 经团队审查后合并，禁止未经审查直接推送重要改动到 `main`。
 
-更新本次尚未合并的初始化分支时：
+同步已建立远程跟踪关系的当前开发分支前，应先确认工作区状态：
 
 ```bash
-git switch feature/project-setup
-git pull --ff-only origin feature/project-setup
+git status
+git branch --show-current
+git pull --ff-only
 ```
+
+如果存在未提交修改或分支发生分叉，应先确认修改内容，不进行强制覆盖。
+
+提交代码前应检查实际修改范围：
+
+```bash
+git status
+git --no-pager diff --stat
+git --no-pager diff
+git diff --check
+```
+
+完成暂存后，还应使用 `git diff --cached` 审核即将提交的内容，确认未包含敏感信息、无关文件或非预期的配置修改。
 
 **建议 PR 描述模板**：背景 / 本次修改 / 验证结果 / 风险与待确认事项。
 

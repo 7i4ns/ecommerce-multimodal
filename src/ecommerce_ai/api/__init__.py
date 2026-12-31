@@ -1,1 +1,1 @@
-"""Package initialization."""
+"""API 接口层，负责对外接口定义与请求响应处理。"""
