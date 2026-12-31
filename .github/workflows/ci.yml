@@ -1,4 +1,4 @@
-name: Continuous Integration
+name: 持续集成（CI）
 
 on:
   push:
@@ -15,43 +15,43 @@ permissions:
 
 jobs:
   code-quality:
-    name: Code Quality and Tests
+    name: 代码质量与自动化测试
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
-      - name: Checkout repository
+      - name: 检出仓库
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: 设置 Python 环境
         uses: actions/setup-python@v5
         with:
           python-version: "3.10"
 
-      - name: Install dependencies
+      - name: 安装项目依赖
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
           python -m pip install -r requirements-dev.txt
 
-      - name: Check code formatting
+      - name: 检查 Black 格式
         run: python -m black --check src tests
 
-      - name: Check import ordering
+      - name: 检查 isort 导入顺序
         run: python -m isort --check-only src tests
 
-      - name: Check code style
+      - name: 检查 Flake8 代码风格
         run: python -m flake8 src tests
 
-      - name: Run static type checks
+      - name: 运行 mypy 静态类型检查
         env:
           MYPYPATH: src
         run: python -m mypy src tests
 
-      - name: Run code quality checks
+      - name: 运行 Pylint 质量检查
         env:
           PYTHONPATH: src
         run: python -m pylint src/ecommerce_ai tests
 
-      - name: Run unit tests
+      - name: 运行 pytest 自动化测试
         run: python -m pytest -v
